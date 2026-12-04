@@ -2,3 +2,13 @@
 :root .hero-art>p{position:relative;z-index:1;display:inline-block;background:#dce6d3;padding:0 6px 5px 0}
 
 #resultados strong, #resultados span { overflow-wrap: anywhere; }
+
+/* Ajustes de leitura e navegação */
+.hero{padding-block:48px 54px}
+.eyebrow,.divider{font-size:11px;color:#526957}
+.brand small{font-size:10px}
+.footer{font-size:11px}
+input::placeholder{color:#596d5e;opacity:1}
+.topbar nav a:hover,.text-link:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:800px){.hero{padding-block:36px 40px}}
+@media(max-width:420px){.topbar nav>a:first-child{display:inline}.topbar nav{gap:10px}.topbar nav a{font-size:12px}.topbar .nav-button{padding:9px}.nav-button span{margin-left:3px}.brand-icon{width:36px;height:36px}.brand strong{font-size:22px}}

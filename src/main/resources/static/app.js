@@ -24,11 +24,11 @@ cadastro.addEventListener('submit', async (evento) => {
   mensagem(cadastroMensagem, 'Cadastrando...');
   try {
     const resposta = await fetch('/livros', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(livro) });
-    if (!resposta.ok) throw new Error(await resposta.text() || 'Não foi possível cadastrar o livro.');
+    if (!resposta.ok) throw new Error('Não foi possível cadastrar o livro. Confira os dados e tente novamente.');
     cadastro.reset();
     mensagem(cadastroMensagem, 'Livro cadastrado com sucesso.');
   } catch (erro) {
-    mensagem(cadastroMensagem, erro.message === 'Failed to fetch' ? 'Não foi possível conectar ao servidor.' : erro.message, true);
+    mensagem(cadastroMensagem, erro.message === 'Failed to fetch' ? 'Não foi possível conectar ao servidor. Verifique a conexão e tente novamente.' : erro.message, true);
   } finally {
     campos.forEach(campo => campo.disabled = false);
     botao.disabled = false;
@@ -47,7 +47,7 @@ busca.addEventListener('submit', async (evento) => {
     const resposta = await fetch('/livros?titulo=' + encodeURIComponent(termo));
     if (!resposta.ok) throw new Error('Não foi possível realizar a busca.');
     const livros = await resposta.json();
-    mensagem(buscaMensagem, livros.length ? `${livros.length} livro(s) encontrado(s).` : 'Nenhum livro encontrado.');
+    mensagem(buscaMensagem, livros.length ? `${livros.length} livro(s) encontrado(s).` : 'Nenhum livro encontrado. Confira a grafia ou tente buscar por parte do título.');
     for (const livro of livros) {
       const item = document.createElement('li');
       const titulo = document.createElement('strong');
@@ -58,6 +58,6 @@ busca.addEventListener('submit', async (evento) => {
       resultados.append(item);
     }
   } catch (erro) {
-    mensagem(buscaMensagem, erro.message === 'Failed to fetch' ? 'Não foi possível conectar ao servidor.' : erro.message, true);
+    mensagem(buscaMensagem, erro.message === 'Failed to fetch' ? 'Não foi possível conectar ao servidor. Verifique a conexão e tente novamente.' : erro.message, true);
   } finally { botao.disabled = false; }
 });
