@@ -1,11 +1,11 @@
 # Athena Biblioteca
 
-Projeto da disciplina de Engenharia de Software para o cadastro de livros de uma biblioteca. A aplicação é uma API em Java com Spring Boot.
+Projeto da disciplina de Engenharia de Software para cadastro e busca de livros de uma biblioteca. A aplicação possui uma interface web e uma API em Java com Spring Boot.
 
 ## Arquitetura em camadas
 
 ```text
-Cliente (requisição HTTP)
+Interface web (requisição HTTP)
           |
           v
 LivroController
@@ -42,7 +42,7 @@ Exemplo de dados para cadastro:
 }
 ```
 
-Os livros são guardados em memória e são perdidos ao reiniciar a aplicação. O projeto ainda não possui interface visual.
+A interface web permite cadastrar livros e buscar títulos pelo navegador. Os livros são guardados em memória e são perdidos ao reiniciar a aplicação.
 
 ## Como executar
 
@@ -51,6 +51,8 @@ Os livros são guardados em memória e são perdidos ao reiniciar a aplicação.
 ```powershell
 .\gradlew.bat bootRun
 ```
+
+Após iniciar a aplicação, acesse **http://localhost:8080/** no navegador para usar a interface.
 
 Para executar os testes no Windows:
 
